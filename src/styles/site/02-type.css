@@ -1,0 +1,19 @@
+/* ---------------------------------------------------------------- type */
+.mega { font-weight: 900; text-transform: uppercase; font-size: clamp(3.1rem, 13.5vw, 11.5rem); line-height: .86; letter-spacing: -.04em; text-wrap: balance; }
+.mega-sm { font-size: clamp(2.7rem, 9.6vw, 7.6rem); line-height: .9; }
+.h-xxl { font-weight: 800; font-size: clamp(2.1rem, 5.8vw, 4.7rem); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+.h-xl { font-weight: 800; font-size: clamp(1.95rem, 4.7vw, 3.9rem); line-height: 1.03; letter-spacing: -.03em; text-wrap: balance; }
+.h-lg { font-weight: 700; font-size: clamp(1.55rem, 3vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.h-md { font-weight: 700; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.01em; }
+:is(.mega, .h-xxl, .h-xl, .h-lg) em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--orange-2); text-transform: none; font-size: 1.08em; }
+.sec-night em, .hero em, .phero em, .fauna em, .sec-forest em { color: var(--orange); }
+.kicker { display: inline-flex; align-items: center; gap: 12px; font-size: .74rem; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: var(--rust); margin-bottom: 18px; }
+.kicker::before { content: ""; width: 28px; height: 2px; background: currentColor; flex: none; }
+.kicker i { font-family: var(--serif); font-size: 1.25rem; letter-spacing: 0; text-transform: none; }
+:is(.hero, .phero, .sec-night, .sec-forest, .fauna, .watch, .post-hero, .ftr-main) .kicker { color: var(--orange); }
+.pod .kicker, .ftr-cta .kicker { color: var(--ink); }
+.pod em, .ftr-cta em, .phero-pod em { color: var(--ink); }
+.lede { font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.5; max-width: 46ch; opacity: .88; margin-top: 22px; }
+.lede-dark { opacity: 1; max-width: 34ch; font-size: clamp(1.25rem, 2.3vw, 1.85rem); font-weight: 500; line-height: 1.35; letter-spacing: -.01em; margin: 0; }
+.line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.line > span { display: block; }

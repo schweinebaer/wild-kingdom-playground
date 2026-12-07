@@ -1,0 +1,67 @@
+/* All styles of the site, in order.
+
+   Layers, lowest to highest: Tailwind's theme, then the site's own design (src/styles/site, one file per part of the site),
+   then Tailwind's utility classes. So a utility class added to an element wins over the site's own rule for it,
+   and new sections can be built with Tailwind classes right next to the existing ones.
+   Tailwind's reset ("preflight") is left out on purpose: the site has its own reset in 01-tokens-and-reset.css. */
+@layer theme, site, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "./site/00-fonts.css" layer(site);
+@import "./site/01-tokens-and-reset.css" layer(site);
+@import "./site/02-type.css" layer(site);
+@import "./site/03-buttons-chips.css" layer(site);
+@import "./site/04-header.css" layer(site);
+@import "./site/05-menu-search.css" layer(site);
+@import "./site/06-sections-torn-edge.css" layer(site);
+@import "./site/07-reveal.css" layer(site);
+@import "./site/08-cards-rails.css" layer(site);
+@import "./site/09-home-hero.css" layer(site);
+@import "./site/10-marquee-band.css" layer(site);
+@import "./site/11-split-sections.css" layer(site);
+@import "./site/12-era-timeline.css" layer(site);
+@import "./site/13-tv-tuner.css" layer(site);
+@import "./site/14-fauna-teaser.css" layer(site);
+@import "./site/15-stories-podcast-hosts.css" layer(site);
+@import "./site/16-page-hero.css" layer(site);
+@import "./site/17-classic-library.css" layer(site);
+@import "./site/18-watch-page.css" layer(site);
+@import "./site/19-living-room.css" layer(site);
+@import "./site/20-den.css" layer(site);
+@import "./site/21-protecting-the-wild.css" layer(site);
+@import "./site/22-explore.css" layer(site);
+@import "./site/23-article.css" layer(site);
+@import "./site/24-animals.css" layer(site);
+@import "./site/25-editorial-pages.css" layer(site);
+@import "./site/26-cards-video-stills.css" layer(site);
+@import "./site/27-comeback.css" layer(site);
+@import "./site/28-tracks-card.css" layer(site);
+@import "./site/29-gallery-podcast.css" layer(site);
+@import "./site/30-not-found.css" layer(site);
+@import "./site/31-quiz.css" layer(site);
+@import "./site/32-notice.css" layer(site);
+@import "./site/33-footer.css" layer(site);
+@import "./site/34-cursor.css" layer(site);
+@import "./site/35-page-transitions.css" layer(site);
+@import "./site/90-wrestle-game.css" layer(site);
+@import "./prototype.css" layer(site);
+@import "tailwindcss/utilities.css" layer(utilities);
+/* Tailwind looks through the source files for class names; the content files are not source. */
+@source not "../data";
+
+/* The site's colors and fonts as Tailwind names: bg-orange, text-paper, bg-night, font-serif … */
+@theme {
+  --color-orange: #f68a46;
+  --color-orange-2: #f06923;
+  --color-rust: #8f3900;
+  --color-gold: #f5b93c;
+  --color-teal: #03a0ad;
+  --color-night: #0c1410;
+  --color-night-2: #131f18;
+  --color-forest: #14301f;
+  --color-ink: #17130e;
+  --color-paper: #f5eee3;
+  --color-paper-2: #eadfcd;
+  --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+}

@@ -1,0 +1,4 @@
+/* ---------------------------------------------------------------- explore */
+.explore-search { display: flex; align-items: center; gap: 12px; margin: clamp(26px, 4vw, 40px) 0 20px; max-width: 640px; height: 60px; padding: 0 6px 0 20px; border-radius: 99px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.explore-search input::placeholder { color: rgba(255, 255, 255, .6); } .explore-search .btn { height: 46px; } .explore-search svg { flex: none; opacity: .7; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: clamp(44px, 6vw, 80px); font-size: .9rem; font-weight: 500; }

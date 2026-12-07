@@ -1,0 +1,6 @@
+/* ---------------------------------------------------------------- animal tracks card */
+.trackcard { display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: center; margin-top: 26px; padding: 18px 20px; border-radius: var(--r); background: #fffaf2; border: 1px solid var(--line); }
+.trackcard-art { position: relative; height: 96px; color: var(--orange-2); }
+.tk { position: absolute; width: 38px; height: 38px; } .tk-1 { left: 2px; bottom: 0; rotate: -16deg; opacity: .3; } .tk-2 { left: 46px; bottom: 28px; rotate: 12deg; opacity: .6; } .tk-3 { left: 12px; top: 0; rotate: -8deg; }
+.trackcard b { font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; opacity: .6; }
+.trackcard p { font-weight: 500; line-height: 1.42; margin-top: 4px; }

@@ -1,0 +1,22 @@
+/* ---------------------------------------------------------------- page transitions
+   Moving between pages runs inside a view transition (started by go() in src/app/navigation.ts):
+   the old page sinks back, the new one tears in from below, and a clicked card's picture grows into the next page's hero.
+   Small in-page changes (filtering a list) also use a view transition; they set html.vt-soft and get a plain cross-fade. */
+html:not(.vt-soft)::view-transition-old(root) { animation: vt-out .6s var(--ease-io) both; }
+html:not(.vt-soft)::view-transition-new(root) { animation: vt-in .75s var(--ease-io) both; }
+::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--ease); }
+@keyframes vt-out { to { transform: scale(.955); filter: brightness(.45); } }
+@keyframes vt-in {
+  from { clip-path: polygon(0 100%, 5% 101.600%, 12% 100.400%, 22% 102%, 31% 100.300%, 40% 101.800%, 49% 100%, 58% 102%, 66% 100.500%, 76% 102%, 84% 100%, 92% 101.500%, 100% 100%, 100% 110%, 0 110%); }
+  to { clip-path: polygon(0 -8%, 5% -6.400%, 12% -7.600%, 22% -6%, 31% -7.700%, 40% -6.200%, 49% -8%, 58% -6%, 66% -7.500%, 76% -6%, 84% -8%, 92% -6.500%, 100% -8%, 100% 110%, 0 110%); }
+}
+.vt-hero { view-transition-name: hero-media; }
+::view-transition-group(hero-media) { animation-duration: .7s; animation-timing-function: var(--ease-io); z-index: 2; }
+::view-transition-old(hero-media), ::view-transition-new(hero-media) { height: 100%; object-fit: cover; overflow: clip; }
+::view-transition-group(hdr) { z-index: 5; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .js [data-reveal], .js [data-split] { opacity: 1; translate: none; clip-path: none; visibility: visible; }
+  .intro body::after { display: none; }
+}

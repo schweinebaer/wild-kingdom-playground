@@ -1,0 +1,6 @@
+/* ---------------------------------------------------------------- marquee band */
+.band { position: relative; z-index: 5; background: var(--orange); color: var(--ink); overflow: hidden; padding: clamp(12px, 1.8vw, 22px) 0; margin-top: -1px; }
+.band-track { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); width: max-content; font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(1.3rem, 3.2vw, 2.6rem); line-height: 1; will-change: transform; animation: marquee 46s linear infinite; }
+.band-track b { font-size: .6em; opacity: .7; }
+.band-track span:nth-of-type(3n + 2) { font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none; font-size: 1.15em; letter-spacing: 0; }
+@keyframes marquee { to { transform: translateX(-25%); } }

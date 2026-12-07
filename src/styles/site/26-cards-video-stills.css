@@ -1,0 +1,3 @@
+/* ---------------------------------------------------------------- cards with designed video stills */
+.card-yt .card-media { aspect-ratio: 16 / 9; }
+.card-yt .card-play svg { margin-left: 0; } .card-yt[href^="/video"] .card-play svg { margin-left: 2px; }

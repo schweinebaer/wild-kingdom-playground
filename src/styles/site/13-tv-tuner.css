@@ -1,0 +1,36 @@
+/* ---------------------------------------------------------------- retro TV tuner */
+.tv-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 5vw, 70px); align-items: center; }
+.tv-wrap > * { min-width: 0; }
+.tv { background: linear-gradient(155deg, #6a4226, #2b190d 70%); border-radius: clamp(22px, 3.4vw, 40px); padding: clamp(14px, 2.4vw, 30px) clamp(14px, 2.4vw, 30px) clamp(10px, 1.4vw, 18px); box-shadow: 0 50px 100px rgba(0, 0, 0, .55), inset 0 2px 0 rgba(255, 255, 255, .14), inset 0 -8px 20px rgba(0, 0, 0, .4); }
+.tv-screen { position: relative; aspect-ratio: 4 / 3; border-radius: 7% / 9%; overflow: hidden; background: #000; box-shadow: 0 0 0 6px #120b06, 0 0 0 8px rgba(255, 255, 255, .06); }
+.tv-link { position: absolute; inset: 0; display: block; color: #fff; }
+.tv-link img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.92) contrast(1.06); transition: transform 1.4s var(--ease); }
+.tv-link:hover img { transform: scale(1.04); }
+.tv-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: repeating-linear-gradient(rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 30% 12%, rgba(255, 255, 255, .16), transparent 46%), radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .62)); }
+.tv-static { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; image-rendering: pixelated; z-index: 2; }
+.tv.is-tuning .tv-static { opacity: 1; } .tv.is-tuning .tv-lower, .tv.is-tuning .tv-play { opacity: 0; }
+.tv-lower { position: absolute; z-index: 2; left: 7%; right: 22%; bottom: 9%; display: grid; gap: 2px; text-shadow: 0 2px 12px rgba(0, 0, 0, .8); transition: opacity .3s; }
+.tv-lower small { font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+.tv-lower b { font-size: clamp(1.05rem, 2.4vw, 1.9rem); font-weight: 800; line-height: 1.08; letter-spacing: -.02em; }
+.tv-play { position: absolute; z-index: 2; right: 7%; bottom: 9%; width: clamp(48px, 6vw, 72px); aspect-ratio: 1; border-radius: 50%; background: var(--orange); color: var(--ink); display: grid; place-items: center; transition: transform .5s var(--ease), opacity .3s; }
+.tv-play svg { width: 40%; height: 40%; margin-left: 6%; }
+.tv-link:hover .tv-play { transform: scale(1.1); }
+.tv-base { display: flex; align-items: center; gap: 14px; padding: clamp(10px, 1.4vw, 16px) 6px 2px; color: #d9b48a; }
+.tv-brand { font-weight: 800; letter-spacing: .22em; text-transform: uppercase; font-size: .6rem; opacity: .8; white-space: nowrap; }
+.tv-now { flex: 1; min-width: 0; display: grid; gap: 1px; transition: opacity .3s; } .tv.is-tuning .tv-now { opacity: .25; }
+.tv-now small { font-size: .64rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+.tv-now b { color: #fff; font-size: clamp(.95rem, 1.7vw, 1.3rem); font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-led { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #ff5a36; box-shadow: 0 0 14px #ff5a36; animation: led 2.4s infinite; }
+@keyframes led { 50% { opacity: .35; } }
+.tv-label { font-size: .7rem; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; opacity: .6; margin-bottom: 12px; }
+.tv-dial { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px -2px 20px; }
+.tv-dial::-webkit-scrollbar { display: none; }
+.tv-dial button { flex: 0 0 50px; height: 50px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .17); background: rgba(255, 255, 255, .04); color: #fff; font-weight: 700; font-size: .92rem; transition: background .3s, color .3s, transform .4s var(--ease), border-color .3s; }
+.tv-dial button:hover { border-color: #fff; transform: translateY(-2px); }
+.tv-dial button[aria-selected="true"] { background: var(--orange); color: var(--ink); border-color: var(--orange); }
+.tv-list { max-height: 270px; overflow: auto; margin-bottom: 24px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .3) transparent; overscroll-behavior: contain; }
+.tv-list a { display: flex; gap: 14px; align-items: baseline; padding: 11px 4px; border-bottom: 1px solid rgba(255, 255, 255, .1); font-weight: 500; transition: color .3s, padding-left .4s var(--ease); }
+.tv-list a:hover, .tv-list a.is-on { color: var(--orange); padding-left: 10px; }
+.tv-list a.is-on small { opacity: 1; }
+.tv-list small { font-size: .72rem; opacity: .65; width: 2.6ch; flex: none; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) { .tv-wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .tv-dial { display: grid; grid-template-columns: repeat(7, 1fr); overflow: visible; } .tv-dial button { height: auto; aspect-ratio: 1; flex: none; } }

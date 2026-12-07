@@ -1,0 +1,17 @@
+/* ---------------------------------------------------------------- classic library */
+.lib { padding-top: 0; min-height: 92svh; }
+.lib-bar, .hub-bar { position: sticky; top: var(--hdr); z-index: 20; background: color-mix(in srgb, var(--night) 86%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, .09); margin-bottom: 26px; }
+.hub-bar { background: color-mix(in srgb, var(--paper) 88%, transparent); border-color: var(--line); }
+.lib-bar-in { display: grid; gap: 12px; padding: 14px 0; }
+.lib-search { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 16px; border-radius: 99px; background: color-mix(in srgb, currentColor 9%, transparent); border: 1px solid transparent; transition: border-color .3s; }
+.lib-search:focus-within { border-color: var(--orange); }
+.lib-search svg { width: 19px; height: 19px; opacity: .6; flex: none; }
+.lib-search input, .explore-search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; font-weight: 500; }
+.lib-search input::placeholder { color: inherit; opacity: .55; }
+@media (min-width: 900px) { .lib-bar-in { grid-template-columns: 300px minmax(0, 1fr); align-items: center; gap: 22px; } }
+.season { padding: clamp(20px, 3vw, 34px) 0; content-visibility: auto; contain-intrinsic-size: auto 380px; }
+.season-head { margin-bottom: 14px; }
+.season-head h2 { display: flex; align-items: baseline; gap: 14px; }
+.season-head small { font-size: .82rem; font-weight: 500; opacity: .55; letter-spacing: 0; }
+.lib-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 30px 18px; padding-bottom: 40px; }
+.lib-empty, .empty, .result-count { opacity: .7; padding: 20px 0 30px; }

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wild Kingdom · Internal creative prototype</title>
+<!-- An internal creative prototype for design exploration. Not an official Mutual of Omaha website; keep it out of search engines. -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<meta name="theme-color" content="#0d1512">
+<link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+<script>
+// Before anything paints: mark that scripts run, hold the page back until the prototype notice was accepted once,
+// and play the opening curtain on the first page of a browser session.
+(function (d) {
+  d.classList.add('js');
+  var ok = false;
+  try { ok = localStorage.getItem('wk-prototype-ok') === '1'; } catch (e) {}
+  if (!ok) { d.classList.add('await-ok'); try { sessionStorage.setItem('wk', '1'); } catch (e) {} }
+  else { try { if (!sessionStorage.getItem('wk')) { sessionStorage.setItem('wk', '1'); d.classList.add('intro'); } } catch (e) {} }
+})(document.documentElement);
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+/* ---------------------------------------------------------------- header */
+.hdr { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--hdr); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-inline: var(--edge); color: #fff; transition: background .4s, backdrop-filter .4s, transform .5s var(--ease); view-transition-name: hdr; }
+.hdr::before { content: ""; position: absolute; inset: 0 0 -40px; z-index: -1; background: linear-gradient(rgba(12, 20, 16, .7), transparent); pointer-events: none; transition: opacity .4s; }
+.hdr.is-solid { background: rgba(12, 20, 16, .78); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); }
+.hdr.is-solid::before { opacity: 0; }
+.hdr-logo img { width: clamp(190px, 21vw, 280px); }
+.hdr-nav { display: none; gap: clamp(16px, 2vw, 34px); font-size: .9rem; font-weight: 500; }
+.hdr-nav a { position: relative; padding: 8px 0; opacity: .86; transition: opacity .3s; }
+.hdr-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--orange); transform: scaleX(0); transform-origin: 100% 50%; transition: transform .45s var(--ease); }
+.hdr-nav a:hover, .hdr-nav a[aria-current] { opacity: 1; }
+.hdr-nav a:hover::after, .hdr-nav a[aria-current]::after { transform: scaleX(1); transform-origin: 0 50%; }
+.hdr-nav sup { margin-left: 5px; font-size: .58rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--orange); color: var(--ink); padding: 2px 6px; border-radius: 99px; vertical-align: 6px; }
+.hdr-tools { display: flex; gap: 8px; }
+.hdr-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .26); font-size: .86rem; font-weight: 600; color: inherit; transition: background .3s, color .3s, border-color .3s; }
+.hdr-btn:hover { background: #fff; color: var(--ink); border-color: #fff; }
+.hdr-btn svg { width: 20px; height: 20px; }
+.hdr-btn kbd { display: none; font: inherit; font-size: .72rem; opacity: .6; border: 1px solid currentColor; border-radius: 5px; padding: 0 6px; line-height: 1.5; }
+.hdr-menu span { display: none; }
+@media (min-width: 1080px) { .hdr-nav { display: flex; } .hdr-btn kbd { display: inline; } .hdr-menu span { display: inline; } .hdr-btn { padding: 0 16px; } }
+
+/* the anaconda button: the one thing in the header that is not like the others. A snake keeps circling it, and it leads to the game. */
+.hdr-wrestle { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 17px 0 12px; border-radius: 99px; background: #f6d32d; color: var(--ink); font-size: .86rem; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 22px rgba(0, 0, 0, .3); transition: transform .5s var(--ease), background .3s; animation: wrestle-nudge 8s 4s var(--ease) infinite; }
+.hdr-wrestle:hover { background: #ffe34f; transform: scale(.955, 1.06); }
+.hdr-wrestle-ico { flex: none; width: 22px; height: 22px; }
+.hdr-wrestle-txt span { display: none; }
+.hdr-wrestle-snake { position: absolute; left: -5px; top: -5px; width: calc(100% + 10px); height: calc(100% + 10px); max-width: none; overflow: visible; pointer-events: none; }
+.hdr-wrestle-snake rect { width: calc(100% - 5px); height: calc(100% - 5px); fill: none; stroke-linecap: round; animation: 6.5s linear infinite; }
+.s-tail { stroke: #55632a; stroke-width: 2.6; stroke-dasharray: 12 88; animation-name: slither-a; }
+.s-body { stroke: #55632a; stroke-width: 5.4; stroke-dasharray: 26 74; animation-name: slither-b; }
+.s-spots { stroke: #171a0d; stroke-width: 2.7; stroke-dasharray: 1.4 3.6 1.4 3.6 1.4 3.6 1.4 3.6 1.4 78.6; animation-name: slither-c; }
+.s-head { stroke: #66762f; stroke-width: 8.6; stroke-dasharray: .1 99.9; animation-name: slither-d; }
+@keyframes slither-a { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@keyframes slither-b { from { stroke-dashoffset: -10; } to { stroke-dashoffset: -110; } }
+@keyframes slither-c { from { stroke-dashoffset: -14; } to { stroke-dashoffset: -114; } }
+@keyframes slither-d { from { stroke-dashoffset: -36; } to { stroke-dashoffset: -136; } }
+@keyframes wrestle-nudge { 0%, 90%, 100% { rotate: 0deg; } 92.5% { rotate: -3.5deg; } 95% { rotate: 3deg; } 97.5% { rotate: -1.5deg; } }
+/* how much of the label fits depends on what else is in the header at that width */
+.hdr-nav a { white-space: nowrap; }
+.hdr .hdr-btn kbd { display: none; }
+@media (max-width: 559px), (min-width: 1080px) and (max-width: 1249px) { .hdr-wrestle { width: 44px; padding: 0; justify-content: center; } .hdr-wrestle-txt { display: none; } }
+@media (min-width: 700px) and (max-width: 1079px), (min-width: 1420px) { .hdr-wrestle-txt span { display: inline; } }
+@media (min-width: 1080px) and (max-width: 1139px) { .hdr .hdr-menu span { display: none; } .hdr .hdr-btn { padding: 0 12px; } }
+@media (max-width: 480px) { .hdr { gap: 10px; } .hdr-logo img { width: 150px; } .hdr-tools { gap: 7px; } }
+@media (prefers-reduced-motion: reduce) { .hdr-wrestle, .hdr-wrestle-snake rect { animation: none; } }
+.menu-links a.menu-wrestle { color: #f6d32d; white-space: nowrap; font-size: clamp(1.6rem, min(6.2vw, 7.4svh), 4.3rem); }
+.menu-links .menu-wrestle small { width: auto; align-self: center; padding: 4px 10px; border-radius: 99px; background: #f6d32d; color: var(--ink); font-size: .68rem; font-weight: 800; }
+@media (max-width: 480px) { .menu-links a.menu-wrestle { font-size: 5.3vw; } }   /* the longest line of the menu has to fit a phone */
+.wrestle-cta { position: relative; background: #f6d32d; color: var(--ink); padding: clamp(20px, 3vw, 30px) 0; }
+.wrestle-cta .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px; }
+.wrestle-cta p { font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 500; line-height: 1.3; max-width: 44ch; }
+.wrestle-cta b { font-weight: 800; }

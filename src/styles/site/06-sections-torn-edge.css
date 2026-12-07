@@ -1,0 +1,15 @@
+/* ---------------------------------------------------------------- sections + torn paper edge */
+.sec { position: relative; padding: clamp(72px, 10vw, 150px) 0; }
+.sec-paper { background: var(--paper); color: var(--ink); }
+.sec-paper::before, .ftr-cta::before, .pod::before { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: .09; mix-blend-mode: multiply; pointer-events: none; }
+.sec-paper > *, .pod > *, .ftr-cta > * { position: relative; }
+.sec-night { background: var(--night); color: #fff; }
+.sec-forest { background: var(--forest); color: #fff; }
+.sec-paper + .sec-paper, .post-body + .sec-paper { padding-top: 0; }
+.torn { position: absolute; z-index: 4; left: 0; right: 0; bottom: -1px; height: var(--torn-h); background: var(--c, var(--paper)); pointer-events: none;
+  -webkit-mask: url(../../assets/img/torn.svg) 50% 100% / max(100%, 900px) 100% no-repeat; mask: url(../../assets/img/torn.svg) 50% 100% / max(100%, 900px) 100% no-repeat; }
+.torn-paper { --c: var(--paper); } .torn-night { --c: var(--night); } .torn-orange { --c: var(--orange); } .torn-forest { --c: var(--forest); }
+.torn-top { bottom: auto; top: -1px; transform: scaleY(-1); }
+.torn-up { position: relative; bottom: auto; margin-top: calc(var(--torn-h) * -1); }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 40px; margin-bottom: clamp(30px, 4.5vw, 60px); }
+.sub-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: clamp(48px, 7vw, 90px) auto 22px; }

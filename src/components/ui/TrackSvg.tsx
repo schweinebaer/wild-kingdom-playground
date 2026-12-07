@@ -1,0 +1,21 @@
+// Footprints: used on animal pages, in the quiz and as the cursor trail (the page's own animal decides which one).
+export const TRACK_ART: Record<string, string> = {
+  paw: '<g fill="currentColor"><ellipse cx="13" cy="27" rx="5" ry="7" transform="rotate(-24 13 27)"/><ellipse cx="23" cy="16" rx="5" ry="7.500" transform="rotate(-8 23 16)"/><ellipse cx="34" cy="13" rx="5" ry="7.500"/><ellipse cx="45" cy="17" rx="5" ry="7.500" transform="rotate(10 45 17)"/><ellipse cx="53" cy="29" rx="4.600" ry="6.600" transform="rotate(26 53 29)"/><path d="M33 31c-9 0-16 8-16 16 0 6 5 8.500 9.500 7.800 2.900-.4 4.300-1.400 6.500-1.400s3.600 1 6.500 1.400C44 55.500 49 53 49 47c0-8-7-16-16-16Z"/></g>',
+  canid: '<g fill="currentColor"><path d="M12 30l1.500-5 1.500 5zM24 14l1.500-5 1.500 5zM38 14l1.500-5 1.500 5zM50 30l1.500-5 1.500 5z"/><ellipse cx="13.500" cy="37" rx="5" ry="7.500" transform="rotate(-14 13.500 37)"/><ellipse cx="25.500" cy="22" rx="5.200" ry="8"/><ellipse cx="39.500" cy="22" rx="5.200" ry="8"/><ellipse cx="51.500" cy="37" rx="5" ry="7.500" transform="rotate(14 51.500 37)"/><path d="M32.500 34c-7 0-12 7-13.500 13.500-1 4.500 2.500 7 6.500 6 2.600-.7 4.400-1.500 7-1.500s4.400.8 7 1.500c4 1 7.500-1.500 6.500-6C44.500 41 39.500 34 32.500 34Z"/></g>',
+  cat: '<g fill="currentColor"><ellipse cx="13" cy="30" rx="5.600" ry="7" transform="rotate(-22 13 30)"/><ellipse cx="25" cy="18" rx="5.800" ry="7.400" transform="rotate(-6 25 18)"/><ellipse cx="40" cy="18" rx="5.800" ry="7.400" transform="rotate(6 40 18)"/><ellipse cx="52" cy="30" rx="5.600" ry="7" transform="rotate(22 52 30)"/><path d="M32.500 31c-8 0-15 6-15 13.500 0 4.500 3.200 7.500 7 7.500 3 0 4.500-2 8-2s5 2 8 2c3.800 0 7-3 7-7.500C47.500 37 40.500 31 32.500 31Z"/></g>',
+  bear: '<g fill="currentColor"><path d="M8 18l1-5 2 4.600zM18 11l.600-5 2.200 4.500zM30.500 8l.600-5 1.800 4.800zM43 10l1.400-4.800 1.400 4.900zM54 17l2-4.600 .800 5z"/><ellipse cx="10.500" cy="24" rx="4.400" ry="5.600" transform="rotate(-24 10.500 24)"/><ellipse cx="20" cy="17" rx="4.600" ry="5.800" transform="rotate(-12 20 17)"/><ellipse cx="31.500" cy="14.500" rx="4.800" ry="6"/><ellipse cx="43" cy="16.500" rx="4.600" ry="5.800" transform="rotate(12 43 16.500)"/><ellipse cx="53" cy="23.500" rx="4.400" ry="5.600" transform="rotate(26 53 23.500)"/><path d="M8 40c0-8 10-12 24-12s24 4 24 12c0 9-8 18-24 18S8 49 8 40Z"/></g>',
+  hoof: '<g fill="currentColor"><path d="M29 6C19 12 13 26 14 42c.500 8 5 14 10 14 4 0 6-3 6-8V8c0-1-.300-1.700-1-2Z"/><path d="M35 6c10 6 16 20 15 36-.500 8-5 14-10 14-4 0-6-3-6-8V8c0-1 .300-1.700 1-2Z"/></g>',
+  bird: '<g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M32 40V6M32 40 12 14M32 40l20-26M32 40v16"/></g>',
+  round: '<g fill="currentColor"><path d="M14 13a5 4 0 0 1 9-3zM26 8a5 4 0 0 1 10-.500zM40 9.500a5 4 0 0 1 9 3.500z"/><ellipse cx="32" cy="36" rx="23" ry="22"/></g>',
+  reptile: '<g fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round"><path d="M32 38 10 22M32 38 19 9M32 38V5M32 38 45 9M32 38l22-16"/></g><ellipse cx="32" cy="44" rx="9" ry="11" fill="currentColor"/>',
+  snake: '<path d="M22 60c18-8 18-16 0-24s-18-16 0-24c7-3 12-6 14-10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+  water: '<g fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="42" r="13"/><circle cx="44" cy="20" r="8"/><circle cx="14" cy="14" r="4.500"/></g>',
+  tapir: '<g fill="currentColor"><ellipse cx="15" cy="24" rx="7" ry="12" transform="rotate(-24 15 24)"/><ellipse cx="32" cy="17" rx="7.500" ry="13"/><ellipse cx="49" cy="24" rx="7" ry="12" transform="rotate(24 49 24)"/><path d="M32 34c-9 0-15 6-15 13s6 11 15 11 15-4 15-11-6-13-15-13Z"/></g>',
+};
+
+export const trackArt = (type?: string) => TRACK_ART[type || 'paw'] || TRACK_ART.paw;
+export const trackSvgHtml = (type?: string, cls = '') => `<svg class="${cls}" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">${trackArt(type)}</svg>`;
+
+export function TrackSvg({ type, cls = '' }: { type?: string; cls?: string }) {
+  return <svg className={cls} viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" dangerouslySetInnerHTML={{ __html: trackArt(type) }} />;
+}

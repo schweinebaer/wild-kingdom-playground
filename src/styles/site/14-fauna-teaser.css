@@ -1,0 +1,18 @@
+/* ---------------------------------------------------------------- animal hub teaser: stacked names over a full-bleed picture */
+.fauna { position: relative; color: #fff; background: var(--night); min-height: 100svh; display: flex; align-items: center; overflow: clip; padding: clamp(90px, 12vw, 150px) 0 calc(clamp(80px, 10vw, 130px) + var(--torn-h)); }
+.fauna-bg { position: absolute; inset: 0; }
+.fauna-img { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); transition: clip-path 0s 1s; }
+.fauna-img.is-on { clip-path: inset(0); z-index: 1; transition: clip-path 1s var(--ease-io); }
+.fauna-img.was-on { clip-path: inset(0); }
+.fauna-img img { width: 100%; height: 100%; object-fit: cover; scale: 1.14; transition: scale 1.8s var(--ease); }
+.fauna-img.is-on img { scale: 1; }
+.fauna-bg::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, rgba(12, 20, 16, .9), rgba(12, 20, 16, .45) 62%, rgba(12, 20, 16, .2)), linear-gradient(0deg, rgba(12, 20, 16, .7), transparent 42%); }
+.fauna-in { position: relative; z-index: 3; }
+.fauna-list { margin: 10px 0 clamp(30px, 4vw, 46px); }
+.fauna-list a { display: flex; flex-wrap: wrap; align-items: center; gap: 4px clamp(14px, 2vw, 26px); padding: .1em 0; color: rgba(255, 255, 255, .32); transition: color .45s, translate .6s var(--ease); }
+.fauna-name { font-weight: 900; text-transform: uppercase; font-size: clamp(1.9rem, min(6.4vw, 8.6svh), 5.2rem); line-height: 1; letter-spacing: -.04em; }
+.fauna-list a.is-on { color: #fff; translate: clamp(6px, 1.8vw, 28px) 0; }
+.fauna-meta { display: inline-flex; align-items: center; gap: 12px; opacity: 0; transition: opacity .4s; }
+.fauna-meta i { font-family: var(--serif); font-size: 1.2rem; }
+.fauna-list a.is-on .fauna-meta { opacity: 1; }
+@media (max-width: 700px) { .fauna-meta { display: none; } .fauna-list a.is-on .fauna-meta { display: inline-flex; width: 100%; } }

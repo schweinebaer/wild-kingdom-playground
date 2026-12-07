@@ -1,0 +1,11 @@
+/* ---------------------------------------------------------------- 404: a flashlight in the dark */
+.phero-404 { background: #050806; }
+.torch-scene, .torch-dark { position: absolute; inset: 0; }
+.torch-404 { position: absolute; right: 3vw; bottom: 1vh; font-size: clamp(10rem, 34vw, 34rem); font-weight: 900; line-height: .8; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 2px rgba(246, 138, 70, .55); }
+.eyes { position: absolute; width: 46px; height: 14px; scale: var(--s, 1); animation: blink 5.5s var(--d, 0s) infinite; }
+.eyes::before, .eyes::after { content: ""; position: absolute; top: 0; width: 15px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #0b0b0b 0 20%, #eaff78 24% 62%, #9bd13a 100%); box-shadow: 0 0 20px #c8f55a; }
+.eyes::before { left: 0; } .eyes::after { right: 0; }
+@keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.06); } }
+.torch-paw { position: absolute; width: 44px; color: rgba(246, 138, 70, .8); } .torch-paw svg { width: 100%; height: auto; }
+.torch-dark { z-index: 1; background: radial-gradient(circle 280px at var(--mx, 68%) var(--my, 38%), transparent 0, transparent 26%, rgba(5, 8, 6, .55) 62%, rgba(5, 8, 6, .98) 100%); }
+.torch-scene .eyes { z-index: 2; opacity: .55; } .phero-404 .torch-scene { z-index: auto; } .phero-404 .eyes { position: absolute; z-index: 2; }
